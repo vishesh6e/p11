@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My HTML5 Demo</title>
+<style>
+  body {
+    background-color: #f0f8ff;
+    font-family: "Times New Roman", Times, serif;
+    margin: 20px;
+  }
+  h1 {
+    color: blue;
+    text-align: center;
+  }
+  .box {
+    width: 250px;
+    height: 150px;
+    padding: 10px;
+    border: 3px solid black;
+    margin: 10px;
+    display: inline-block;
+    background-color: white;
+  }
+</style>
+</head>
+<body>
+
+<h1>HTML5 APIs Assignment</h1>
+
+<hr>
+
+<h2>1. Drag and Drop</h2>
+<p>Drag the smiley face into the empty box:</p>
+<div id="div1" class="box" ondrop="drop(event)" ondragover="allowDrop(event)">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/SNice.svg" draggable="true" ondragstart="drag(event)" id="drag1" width="100" height="100">
+</div>
+<div id="div2" class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+
+<hr>
+
+<h2>2. Geolocation</h2>
+<p>Find out where you are!</p>
+<button onclick="getLocation()">Get My Location</button>
+<p id="locationText"></p>
+
+<hr>
+
+<h2>3. Web Storage</h2>
+<p>Enter your name here to save it in local storage.</p>
+<input type="text" id="userName" placeholder="Type your name...">
+<button onclick="saveData()">Save Name</button>
+<button onclick="showData()">Show Name</button>
+<p id="storageText"></p>
+
+<script>
+// Drag and Drop script
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+
+function drag(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev) {
+  ev.preventDefault();
+  var data = ev.dataTransfer.getData("text");
+  ev.target.appendChild(document.getElementById(data));
+}
+
+// Geolocation script
+var loc = document.getElementById("locationText");
+
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition);
+  } else { 
+    loc.innerHTML = "Geolocation is not supported by your browser.";
+  }
+}
+
+function showPosition(position) {
+  loc.innerHTML = "Your Latitude is: " + position.coords.latitude + 
+  "<br>Your Longitude is: " + position.coords.longitude;
+}
+
+// Web Storage script
+function saveData() {
+  var name = document.getElementById("userName").value;
+  localStorage.setItem("studentName", name);
+  alert("Name saved successfully!");
+}
+
+function showData() {
+  var storedName = localStorage.getItem("studentName");
+  if (storedName != null) {
+    document.getElementById("storageText").innerHTML = "Welcome back, " + storedName;
+  } else {
+    document.getElementById("storageText").innerHTML = "I don't know your name yet.";
+  }
+}
+</script>
+
+</body>
+</html>
